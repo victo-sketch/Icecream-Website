@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="myDiv">
+        <h1 id="one">One</h1>
+        <h1 id="two">Two</h1>
+        <h1 id="three">Three</h1>
+        <h1 id="four">Four</h1>
+    </div>
+</body>
+<script>
+    let div = document.getElementById('myDiv');
+    div.insertAdjacentHTML('beforebegin', '<h1>One + One</h1>'); //add the element at the begining
+    div.insertAdjacentHTML('afterbegin', '<h1>two + two</h1>');//add the element before 1st element
+    div.insertAdjacentHTML('afterend', '<h1>two + two</h1>');//it will add the element at last.
+    div.insertAdjacentHTML('beforeend', '<h1>twiio + twiio</h1>');//it will add the element at before the last.
+
+
+
+</script>
+
+</html>

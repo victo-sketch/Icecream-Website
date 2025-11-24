@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helado-Icecream</title>
+    <link rel="icon" href="./imgs/cone-ice.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <script src="jquery.js"></script>
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --Primary-Strawberry-Pink: #FFB6C1;
+            --Secondary-Mint-Green: #D0F0C0;
+            --Font-Chocolate-Brown: #4E342E;
+            --Background-Home-Vanilla-Cream: #FFF8E7;
+            --Background-About-cotton-Blue: #E0F7FA;
+            -Background-Contact-Peach-Tint: #FFE0B2;
+            --Button-Color: #FF6F91;
+            --Button-Hover-Color: #FFB074;
+            --Button-Outline-Color: #4E342E;
+            --Button-Outline-Hover-Color: #FF6F91;
+
+        }
+
+
+
+        @font-face {
+            font-family: 'logo';
+            src: url('./webfontkit-20250619-062023/pacifico-regular-webfont.woff') format('woff');
+        }
+
+        @font-face {
+            font-family: 'heading';
+            src: url('./webfontkit-20250619-062631/bebasneue-regular-webfont.woff') format('woff');
+        }
+
+        @font-face {
+            font-family: 'para';
+            src: url('./webfontkit-20250619-063536/lora-variablefont_wght-webfont.woff2') format('woff2');
+        }
+
+        .nav {
+            grid-area: nav;
+            /* background-color: red; */
+        }
+
+        .main {
+            grid-area: main;
+            background-color: blue;
+        }
+
+        .about {
+            grid-area: about;
+            background-color: green;
+        }
+
+        .products {
+            grid-area: products;
+            background-color: purple;
+        }
+
+        .footer {
+            grid-area: footer;
+            background-color: black;
+        }
+
+        .main-container {
+            width: 100%;
+            min-height: 100vh;
+            display: grid;
+            grid-template-areas: "nav nav nav nav nav nav"
+                "main main main main main main"
+                "about about about about about about"
+                "products products products products products products "
+                "footer footer footer footer footer footer"
+            ;
+        }
+
+        .nav {
+            width: 100%;
+            height: 10vh;
+            background-color: var(--Primary-Strawberry-Pink);
+            color: var(--Font-Chocolate-Brown);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            width: 25%;
+            height: 100%;
+            color: #FFD700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'heading';
+            font-size: 2rem;
+            font-style: oblique;
+            letter-spacing: 3px;
+            background: url('./imgs/melted\ chocolate\ dri.png');
+            background-size: contain;
+            /* background-repeat: no-repeat; */
+            background-position-x: -130px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+            margin-top: -1%;
+            /* #00BCD4 */
+        }
+
+        .ul {
+            width: 50%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+        }
+
+        .li {
+            list-style: none;
+        }
+
+        .link {
+            text-decoration: none;
+            font-family: 'para';
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--Font-Chocolate-Brown);
+        }
+
+        .button {
+            width: 25%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* background-color: red; */
+        }
+
+        .call {
+            width: 50%;
+            font-family: 'para';
+            font-size: 1rem;
+            font-weight: 500;
+            background: url('./imgs/melted\ chocolate\ dri.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: 100px;
+            border: none;
+            padding: 2% 15%;
+            border-radius: 0px 0px 15px 15px;
+            background-color: var(--Button-Color);
+            color: var(--Font-Chocolate-Brown);
+            border: 2px solid var(--Button-Outline-Color);
+        }
+
+        .call:hover {
+            background-color: var(--Button-Hover-Color);
+            border: 4px solid var(--Button-Outline-Hover-Color);
+            border-radius: 15px 15px 0px 0px;
+            transition: all 1s ease-in-out 0s;
+        }
+
+        .close {
+            position: absolute;
+            top: 1.2rem;
+            right: 2rem;
+            font-size: 3rem;
+            cursor: pointer;
+            border: none;
+            background-color: none;
+        }
+
+        .pop-one {
+            font-size: 3rem;
+            font-family: 'heading';
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+            border-bottom: 2px solid black;
+            color: var(--Font-Chocolate-Brown);
+        }
+
+        .pop-two {
+            font-size: 2rem;
+            font-family: 'para';
+            color: var(--Font-Chocolate-Brown);
+            margin-bottom: 1%;
+        }
+
+        .pop-three {
+            font-size: 2rem;
+            font-family: 'para';
+            color: var(--Font-Chocolate-Brown);
+            margin-bottom: 1%;
+        }
+
+        .pop-four {
+            font-size: 2rem;
+            font-family: 'para';
+            color: var(--Font-Chocolate-Brown);
+            margin-bottom: 1%;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70%;
+            background-color: var(--Secondary-Mint-Green);
+            padding: 6rem;
+            border-radius: 5px;
+            box-shadow: 0 3rem 5rem rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(3px);
+            z-index: 5;
+        }
+
+        .overall {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9;
+            /* pointer-events: none; */
+            display: block;
+        }
+
+        .main {
+            width: 100%;
+            height: 100vh;
+            background-color: var(--Primary-Strawberry-Pink);
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            /* background: url('./imgs/vecteezy_a-delicious-chocolate-ice-cream-bar-with-almonds-and-ice_14553040.jpg');
+            background-size: contain;
+            background-clip: border-box; */
+        }
+
+        .content {
+            width: 45%;
+            height: 50%;
+            /* background-color: #D0F; */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--Font-Chocolate-Brown);
+            font-family: 'para';
+            font-size: 1rem;
+            font-style: italic;
+            word-spacing: 1px;
+            letter-spacing: 1px;
+            margin-left: 5%;
+            flex-direction: column;
+        }
+
+        .helado {
+            color: #FFD700;
+            font-family: 'para';
+            font-size: 3.5rem;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+
+        }
+
+        .callus {
+            padding: 1% 35%;
+            border-radius: 0px 0px 35px 35px;
+            background-color: var(--Button-Color);
+            border: 4px solid var(--Button-Outline-Color);
+            transition: all 1s ease-in-out 0s;
+            font-family: 'para';
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            background: url(./imgs/melted\ chocolate\ dri.png);
+            background-repeat: no-repeat;
+            background-position-x: 130px;
+            background-size: contain;
+            cursor: pointer;
+            margin-top: 20%;
+            /* pointer-events: none; */
+
+        }
+
+        .callus:hover {
+            border-radius: 35px 35px 0px 0px;
+            background-color: var(--Button-Hover-Color);
+            border: 4px solid var(--Button-Outline-Color);
+
+        }
+
+        .img1 {
+            width: 65%;
+            height: 90%;
+            /* background-color: red; */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cone {
+            width: 70%;
+            height: 100%;
+            border: none;
+        }
+
+        /*about*/
+        .about {
+            width: 100%;
+            height: 110vh;
+            background-color: var(--Background-About-cotton-Blue);
+        }
+
+        .stick {
+            width: 100%;
+            height: 100%;
+            margin-top: 5%;
+        }
+
+        .flexing {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+        }
+
+        .heading {
+            width: 15%;
+            /* height: 10vh; */
+            text-align: center;
+            margin-top: 1%;
+            border-bottom: 2px solid;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-head {
+            font-family: 'heading';
+            font-size: 4rem;
+            font-weight: 600;
+            color: var(--Font-Chocolate-Brown);
+
+        }
+
+        .about-content {
+            width: 45%;
+            height: 50%;
+            /* background-color: #FF6F91; */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 2%;
+            margin-top: -10%;
+        }
+
+        .about-company {
+            font-family: 'para';
+            font-weight: 500;
+            font-size: 1.5rem;
+            text-align: justify;
+        }
+
+        .side-img1 {
+            width: 45%;
+            height: 90%;
+            /* background-color: red; */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: -10%;
+        }
+
+        .multi-img {
+            width: 90%;
+            height: 90%;
+        }
+
+        /* product */
+        .products {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--Secondary-Mint-Green);
+        }
+
+        .product-head {
+            width: 15%;
+            border-bottom: 2px solid;
+            font-family: 'heading';
+            font-size: 4rem;
+            font-weight: 600;
+            margin-left: 1%;
+            letter-spacing: 1px;
+            color: var(--Font-Chocolate-Brown);
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 250px);
+            gap: 16px;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .grid-item {
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            border: 2px solid black;
+            color: var(--Font-Chocolate-Brown);
+            font-family: 'para';
+            font-weight: 700;
+            font-style: oblique;
+            transition: all .4s ease-in-out 0s;
+            text-shadow: 5px 5px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .grid-item img {
+            width: 120%;
+            height: 130%;
+            object-fit: auto;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px black;
+            transition: all 0.3s ease;
+        }
+
+        /* footer */
+        .footer {
+            width: 100%;
+            height: 110vh;
+            background: url('./imgs/footer.png');
+            background-repeat: no-repeat;
+            background-size: contain;
+            /* object-fit: auto; */
+            background-position-x: 50%;
+            background-color: var(--Background-Home-Vanilla-Cream);
+            border-color: var(--Background-Home-Vanilla-Cream);
+        }
+
+        .titles {
+            width: 25%;
+            text-align: center;
+            /* display: flex;
+            align-items: center;
+            justify-content: center; */
+            border-bottom: 3px solid #00BCD4;
+            /* border-radius: 10\px; */
+            margin: 30px auto;
+        }
+
+        .titles h1 {
+            font-family: 'heading';
+            font-size: 5rem;
+            font-weight: 700;
+            color: #FFD700;
+            text-shadow: 10px 5px 6px rgba(0, 0, 0, 0.6);
+            letter-spacing: 2px;
+        }
+
+        .social-media {
+            width: 9%;
+            height: 50vh;
+            background-color: #00BCD4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: -2%;
+            border-radius: 15px;
+        }
+
+        .lu {
+            width: 90%;
+            height: 90%;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            flex-direction: column;
+
+        }
+
+        .il {
+            list-style: none;
+        }
+
+        .ink {
+            text-decoration: none;
+            font-family: 'heading';
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--Font-Chocolate-Brown);
+            margin-left: 20%;
+        }
+
+        .ink:hover {
+            color: var(--Background-About-cotton-Blue);
+        }
+
+        .contents {
+            width: 100%;
+            height: 8vh;
+            background-color: - #6E6658;
+            color: var(--Font-Chocolate-Brown);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 130px auto;
+            /* margin-top: -.1%; */
+        }
+
+        .extend {
+            width: 100%;
+            height: 10vh;
+            background-color: var(--Background-Home-Vanilla-Cream);
+            margin-top: -5%;
+        }
+
+        .btn {
+            padding: 1% 5%;
+            margin-left: 2%;
+            border: none;
+            border-radius: 15px;
+            background-color: var(--Button-Color);
+            color: var(--Font-Chocolate-Brown);
+        }
+
+        .section--hidden {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease-out
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-container">
+        <nav class="nav" id="nav">
+            <div class="logo">
+                <h1>Helado-Ice</h1>
+            </div>
+            <ul class="ul">
+                <li class="li"><a href="#main" class="link"><i class="fa-duotone fa-solid fa-house"></i></a></li>
+                <li class="li"><a href="#about" class="link">About</a></li>
+                <li class="li"><a href="#products" class="link">Products</a></li>
+                <li class="li"><a href="#footer" class="link">Contact</a></li>
+            </ul>
+            <div class="button">
+                <button class='call'>Call-us</button>
+            </div>
+        </nav>
+        <header class="main" id='main'>
+            <div class="content">
+                <h1>At <span class="helado">Helado,</span> we turn every scoop into a story crafted with love, swirled
+                    with joy, and served with a splash of flavor that lingers long after the last bite."🍦😄</h1>
+                <!-- <div class="button">
+                    <button class='callus'>Explore flavor &downarrow;</button>
+                </div> -->
+            </div>
+            <div class="img1">
+                <img src="./imgs/three cone ice cream.png" alt="cone" class="cone">
+            </div>
+
+        </header>
+        <section class="about section" id="about">
+            <div class="stick">
+                <div class="heading">
+                    <h1 class="about-head">About-Us</h1>
+                </div>
+                <div class="flexing">
+                    <div class="about-content">
+                        <h3 class="about-company">
+                            <span class="helado">Helado</span> Icecreams is probably the most well known Hatsun brand.
+                            When
+                            other ice cream
+                            brands opened parlours exclusively in the city, Helado decided to take to suburban and
+                            even rural areas, leading the ice cream into the hearts of millions. Helado caters to
+                            different people with different tastes with a whole range of ice cream bars exclusively
+                            for kids and novel ice cream flavours like indian sweets. The brand also consistently
+                            introduces new flavours every season, just to make sure customers have something fresh
+                            to look forward to every time they walk in to an Helado Icecreams parlour.
+                        </h3>
+                    </div>
+                    <div class="side-img1">
+                        <img src="./imgs/multiple types of ic.png" class="multi-img" alt="img">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="products section" id="products">
+            <h1 class="product-head">Products</h1>
+            <div class="grid-container">
+                <div class="card1 card grid-item">
+                    <h1>Pop-Sickle`s And Kulfi`s</h1>
+                </div>
+                <div class=" card2 card grid-item">
+                    <img src="./imgs/generate a pop sickl.png" alt="">
+                </div>
+                <div class="card3 card grid-item">
+                    <img src="./imgs/kulfii-pro-3.png" alt="">
+                </div>
+                <div class=" card4 card grid-item">
+                    <img src="./imgs/cone-ice-pro1.jpg" alt="">
+                </div>
+                <div class="card5 card grid-item">
+                    <img src="./imgs/bar-pro-2.jpg" alt="">
+                </div>
+                <div class="card6 card grid-item">
+                    <h1>Choco-Bar`s And Cones</h1>
+                </div>
+            </div>
+        </section>
+        <footer class="footer section" id="footer">
+            <div class="stick">
+                <div class="titles">
+                    <h1>Helado-Ice</h1>
+                </div>
+                <div class="lexing">
+                    <div class="social-media">
+                        <ul class="lu">
+                            <li class="il"><a href="" class="ink"><i class="fa-brands fa-instagram"></i></a></li>
+                            <li class="il"><a href="" class="ink"><i class="fa-brands fa-x-twitter"></i></a></li>
+                            <li class="il"><a href="" class="ink"><i class="fa-brands fa-youtube"></i></a></li>
+                            <li class="il"><a href="" class="ink"><i class="fa-brands fa-facebook"></i></a></li>
+                        </ul>
+                    </div>
+                    <div class="contents">
+                        <h1>ALL RIGHTS RESERVED. 2025 &copy; HELADO DAIRY PRODUCTS PVT.LTD</h1>
+                    </div>
+                </div>
+            </div>
+            <div class="extend"> </div>
+        </footer>
+
+    </div>
+    <div class="overall">
+        <div class="modal hidden">
+            <button class="close">&times;</button>
+            <h1 class="pop-one">Call-Us</h1>
+            <p class="pop-two">+91-9087899089 | 9632236996</p>
+            <p class="pop-three">Heladodairyproucts@gmail.com </p>
+            <p class="pop-four">Helado-dairy-youtubechannel.in </p>
+        </div>
+        <div class="overlay hidden"></div>
+    </div>
+</body>
+<script>
+    //pop-up window
+
+    let btnOpenModal = document.querySelector('.call');
+    let btnCloseModal = document.querySelector('.close');
+    let overlay = document.querySelector('.overlay');
+    let popUp = document.querySelector('.modal');
+
+
+    btnOpenModal.addEventListener('click', () => {
+        popUp.classList.remove('hidden');
+        overlay.classList.remove('hidden');
+    })
+    btnCloseModal.addEventListener('click', () => {
+        popUp.classList.add('hidden');
+        overlay.classList.add('hidden');
+    })
+    overlay.addEventListener('click', () => {
+        popUp.classList.add('hidden');
+        overlay.classList.add('hidden');
+    })
+    // document.addEventListener('keydown', function (e) {
+    //     console.log(e.key);
+    //     if (e === 'Escape') {
+    //         if (!popUp.classList.contains('hidden')) {
+    //             popUp.classList.add('hidden');
+    //             overlay.classList.add('hidden');
+    //         }
+    //     }
+    // })
+    //smooth scrolling
+    // let exploreFlavour = document.querySelector('.callus');
+    // let productPage = document.querySelector('.products');
+    // let about = document.querySelector('.about');
+
+    // exploreFlavour.addEventListener('click', () => {
+    //     productPage.scrollIntoView({
+    //         'behaviour': 'smooth'
+    //     })
+    // })
+
+    //cookie Message
+    const message = document.createElement('div');
+    message.innerHTML = 'We use cookie for Improved Functionality and Analytics.<Button class="btn btn-close-cookie">Got it!</button> '
+    nav.append(message);
+
+    let messgae = document.querySelector('.message');
+    let close = document.querySelector('.btn-close-cookie');
+    close.addEventListener('click', () => {
+        message.remove();
+        message.parentElement.removeChild(message);
+    })
+    message.style.backgroundColor = '#37383d'
+    message.style.width = '30% ';
+    message.style.padding = '3% ';
+    message.style.color = '#bbb';
+    message.style.textAlign = 'center';
+    message.style.fontSize = '1rem';
+    message.style.marginTop = '5%';
+    message.style.borderRadius = '20px';
+
+    //Revelaing Elements on Scroll
+    ///////////////////////////////////////
+    // Reveal sections
+    const allSections = document.querySelectorAll('.section');
+
+    const revealSection = function (entries, observer) {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+
+            entry.target.classList.remove('section--hidden');
+            observer.unobserve(entry.target);
+        });
+    };
+
+    const sectionObserver = new IntersectionObserver(revealSection, {
+        root: null,
+        threshold: 0.15,
+    });
+
+    allSections.forEach(function (section) {
+        sectionObserver.observe(section);
+        section.classList.add('section--hidden');
+    });
+
+
+
+
+</script>
+
+</html>
